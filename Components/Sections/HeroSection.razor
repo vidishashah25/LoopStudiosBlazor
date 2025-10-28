@@ -1,0 +1,21 @@
+﻿<section class="relative">
+    <!-- Background image via picture for responsive swap -->
+    <picture>
+        <source srcset="images/desktop/image-hero.jpg" media="(min-width: 976px)">
+        <img src="images/mobile/image-hero.jpg" alt="" class="h-[70vh] w-full object-cover md:h-[80vh]" />
+    </picture>
+
+    <!-- Dark overlay to ensure readable text -->
+    <div class="absolute inset-0 bg-black/30"></div>
+
+    <!-- Heading box -->
+    <div class="section-pad absolute inset-0 flex items-end pb-24">
+        <h1 class="font-josefin max-w-[650px] border border-white p-6 text-4xl uppercase leading-tight tracking-wider text-white md:p-8 md:text-6xl">
+            Immersive experiences that deliver
+        </h1>
+    </div>
+</section>
+
+@code {
+
+}

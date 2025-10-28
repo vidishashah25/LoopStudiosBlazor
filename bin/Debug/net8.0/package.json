@@ -1,0 +1,17 @@
+{
+  "name": "loopstudiosblazor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "tw:build": "npx tailwindcss -i ./Styles/input.css -o ./wwwroot/css/app.css --minify",
+    "tw:watch": "npx tailwindcss -i ./Styles/input.css -o ./wwwroot/css/app.css --watch"
+  }
+,
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.18"
+  }
+}
