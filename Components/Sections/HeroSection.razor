@@ -1,21 +1,91 @@
-﻿<section class="relative">
+﻿
+
+<section id="hero" class="relative">
     <!-- Background image via picture for responsive swap -->
     <picture>
-        <source srcset="images/desktop/image-hero.jpg" media="(min-width: 976px)">
+        <source srcset="images/desktop/image-hero.jpg" media="(min-width: 976px)" />
         <img src="images/mobile/image-hero.jpg" alt="" class="h-[70vh] w-full object-cover md:h-[80vh]" />
     </picture>
 
     <!-- Dark overlay to ensure readable text -->
     <div class="absolute inset-0 bg-black/30"></div>
 
-    <!-- Heading box -->
-    <div class="section-pad absolute inset-0 flex items-end pb-24">
-        <h1 class="font-josefin max-w-[650px] border border-white p-6 text-4xl uppercase leading-tight tracking-wider text-white md:p-8 md:text-6xl">
-            Immersive experiences that deliver
-        </h1>
+    <!-- Content container overlayed on the image -->
+    <div class="absolute inset-0">
+        <div class="container mx-auto max-w-6xl px-6 py-12 md:px-0">
+            <!-- Menu/Logo Container -->
+            <nav class="relative z-40 flex items-center justify-between font-bold text-white">
+                <!-- Logo -->
+                <img src="images/logo.svg" alt="Loop Studios logo" />
+
+                <!-- Desktop Menu -->
+                <div class="font-alata hidden h-10 md:flex md:space-x-8">
+                    <div class="group">
+                        <a href="#">About</a>
+                        <div class="mx-2 group-hover:border-b group-hover:border-blue-50"></div>
+                    </div>
+
+                    <div class="group">
+                        <a href="#">Careers</a>
+                        <div class="mx-2 group-hover:border-b group-hover:border-blue-50"></div>
+                    </div>
+
+                    <div class="group">
+                        <a href="#">Events</a>
+                        <div class="mx-2 group-hover:border-b group-hover:border-blue-50"></div>
+                    </div>
+
+                    <div class="group">
+                        <a href="#">Products</a>
+                        <div class="mx-2 group-hover:border-b group-hover:border-blue-50"></div>
+                    </div>
+
+                    <div class="group">
+                        <a href="#">Support</a>
+                        <div class="mx-2 group-hover:border-b group-hover:border-blue-50"></div>
+                    </div>
+                </div>
+
+                <!-- Hamburger Button (mobile) -->
+                <div class="md:hidden">
+                    <button class="@($"p-2 md:hidden {(isMenuOpen ? "open" : "")} ")" @onclick="ToggleMenu" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="@MenuButtonAria">
+                        <img src="/images/icon-hamburger.svg" alt="" class="h-6 w-6" />
+                    </button>
+                </div>
+            </nav>
+
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="@MobileMenuClass" role="dialog" aria-modal="true">
+
+                <nav class="flex flex-col space-y-6 pl-12 pt-24 text-lg uppercase text-white">
+                    <a href="#" class="hover:text-pink-500" @onclick="CloseMenu">About</a>
+                    <a href="#" class="hover:text-pink-500" @onclick="CloseMenu">Careers</a>
+                    <a href="#" class="hover:text-pink-500" @onclick="CloseMenu">Events</a>
+                    <a href="#" class="hover:text-pink-500" @onclick="CloseMenu">Products</a>
+                    <a href="#" class="hover:text-pink-500" @onclick="CloseMenu">Support</a>
+                </nav>
+            </div>
+
+            <!-- Hero Heading Box -->
+            <div class="mb-32 mt-32 max-w-lg border-2 p-4 font-sans text-4xl uppercase text-white md:m-32 md:mx-0 md:p-10 md:text-6xl">
+                Impressive Experiences That Deliver
+            </div>
+        </div>
     </div>
 </section>
 
 @code {
+    private bool isMenuOpen;
 
+    private string MenuButtonAria => isMenuOpen ? "true" : "false";
+
+    // Keep the same layout classes; toggle only the hidden/flex behavior
+    private string MobileMenuClass =>
+        isMenuOpen
+            ? "absolute top-0 bottom-0 left-0 flex flex-col self-end w-full min-h-screen py-1 pt-40 pl-12 space-y-3 text-lg text-white uppercase bg-black"
+            : "absolute top-0 bottom-0 left-0 hidden flex-col self-end w-full min-h-screen py-1 pt-40 pl-12 space-y-3 text-lg text-white uppercase bg-black";
+
+    private void ToggleMenu() => isMenuOpen = !isMenuOpen;
+    private void CloseMenu() => isMenuOpen = false;
 }

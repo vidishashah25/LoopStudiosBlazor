@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoopStudiosBlazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1edbf4fa020d380a36680bc4a226e1544700b044")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoopStudiosBlazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoopStudiosBlazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,7 +1,6 @@
 wwwroot\app.css
 wwwroot\bootstrap\bootstrap.min.css
 wwwroot\bootstrap\bootstrap.min.css.map
-wwwroot\css\app.css
 wwwroot\favicon.png
 wwwroot\images\desktop\image-curiosity.jpg
 wwwroot\images\desktop\image-deep-earth.jpg
@@ -31,3 +30,4 @@ wwwroot\images\mobile\image-interactive.jpg
 wwwroot\images\mobile\image-night-arcade.jpg
 wwwroot\images\mobile\image-pocket-borealis.jpg
 wwwroot\images\mobile\image-soccer-team.jpg
+wwwroot\css\app.css
